@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Part 3 Quý 3/2026</title>
+<meta name="claude:search" content="IELTS Speaking Part 3 practice page. Draw a random question by topic, answer it against a timer, open idea hints and English vocabulary and sentence-structure suggestions, then write and save the answer. A blue question-card deck with topic chips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg:#EEF2F8; --surface:#FFFFFF; --ink:#101B3A; --muted:#55607F; --line:#D3DBEA; --soft:#E1E8F6;
+  --accent:#2A45F5; --accent-ink:#FFFFFF; --signal:#FFC93C; --alert:#D6383E;
+  --cue:#2A45F5; --cue-ink:#FFFFFF;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0C1226; --surface:#151D38; --ink:#EAEFFC; --muted:#9AA5C8; --line:#28335C; --soft:#1C2647;
+    --accent:#8296FF; --accent-ink:#0C1226; --signal:#FFD25E; --alert:#FF6B70;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0C1226; --surface:#151D38; --ink:#EAEFFC; --muted:#9AA5C8; --line:#28335C; --soft:#1C2647;
+  --accent:#8296FF; --accent-ink:#0C1226; --signal:#FFD25E; --alert:#FF6B70;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:1040px;margin:0 auto;padding:36px 20px 72px}
+h1{font-family:var(--display);font-weight:750;font-size:clamp(36px,6.5vw,60px);line-height:1;letter-spacing:-.025em;margin:0 0 16px}
+h2{font-family:var(--display);font-weight:650;font-size:20px;line-height:1.2;margin:0 0 12px}
+.lede{max-width:56ch;margin:0 0 6px;color:var(--muted)}
+.lede.vi{font-size:16px}
+
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;margin-top:38px;align-items:start}
+@media(max-width:820px){.stage{grid-template-columns:1fr;gap:32px}}
+
+/* the deck */
+.deck{position:relative;margin:0 14px 18px 8px}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:26px;background:var(--soft);border:1.5px solid var(--line)}
+.deck::before{transform:translate(12px,14px) rotate(2.2deg)}
+.deck::after{transform:translate(-7px,8px) rotate(-1.6deg)}
+.draw{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:36px;width:100%;min-height:300px;text-align:left;background:var(--cue);color:var(--cue-ink);border:0;border-radius:26px;padding:28px;cursor:pointer;transition:transform .16s ease}
+.draw:hover{transform:translateY(-4px) rotate(-.5deg)}
+.draw:focus-visible{outline-color:var(--signal);outline-offset:4px}
+.draw .mark{font-family:var(--display);font-weight:800;font-size:112px;line-height:.75;color:var(--signal)}
+.draw .big{display:block;font-family:var(--display);font-weight:750;font-size:clamp(30px,5vw,42px);line-height:1.02;letter-spacing:-.02em}
+.draw .sub{display:block;margin-top:8px;font-size:16px;opacity:.92}
+.note{min-height:1.6em;margin:34px 0 0;color:var(--muted);font-size:16px}
+
+/* controls */
+.panel{display:grid;gap:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.hint{margin:10px 0 0;color:var(--muted);font-size:15px}
+
+/* dialog */
+dialog{border:0;padding:0;border-radius:26px;width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(6,10,30,.45)}
+dialog::backdrop{background:rgba(8,13,34,.62)}
+dialog[open]{animation:pop .24s cubic-bezier(.2,.9,.3,1.12)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+.cue{background:var(--cue);color:var(--cue-ink);padding:20px 24px 30px}
+.cue-top{display:flex;align-items:center;gap:10px}
+.tag{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;margin-right:auto}
+.cue button{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:var(--cue-ink);border-radius:999px;padding:4px 14px;font-size:14px;cursor:pointer}
+.cue button.x{width:36px;height:36px;padding:0;font-size:22px;line-height:1}
+.cue button:focus-visible{outline-color:var(--signal)}
+.q{font-family:var(--display);font-weight:750;font-size:clamp(26px,4.8vw,38px);line-height:1.1;letter-spacing:-.015em;margin:22px 0 0;text-wrap:balance}
+.dbody{padding:22px 24px 24px;display:grid;gap:16px}
+.timer{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.clock{font-family:var(--display);font-weight:700;font-size:36px;line-height:1;font-variant-numeric:tabular-nums;min-width:2.8ch}
+.clock.low{color:var(--alert)}
+.bar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--signal);transform-origin:left center;transition:transform .25s linear}
+.bar i.low{background:var(--alert)}
+@media(max-width:560px){.timer{grid-template-columns:auto 1fr}.timer .btn{grid-column:1/-1}}
+.status{margin:0;min-height:1.6em;font-size:15px;color:var(--muted)}
+.status.warn{color:var(--alert)}
+.mic{margin:-8px 0 0;font-size:13px;color:var(--muted)}
+.mic.warn{color:var(--alert)}
+a.btn[hidden]{display:none}
+label.lab{font-weight:600;font-size:16px;display:block;margin-bottom:6px}
+textarea,input[type="text"]{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+textarea:focus,input[type="text"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.meta{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.starters{display:flex;flex-wrap:wrap;gap:8px}
+.starters button{border:1.5px dashed var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer}
+.starters button:hover{border-style:solid;border-color:var(--accent)}
+#wc{font-size:14px;color:var(--muted);white-space:nowrap;padding-top:6px}
+.actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{border:1.5px solid transparent;border-radius:999px;padding:11px 22px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.rec{background:var(--alert);color:#fff}
+.btn:hover{filter:brightness(1.06)}
+
+/* answers */
+.log{margin-top:64px;border-top:1.5px solid var(--line);padding-top:28px}
+.log-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:8px}
+.log-head h2{margin:0;font-size:26px}
+.namebox{max-width:280px;width:100%}
+.namebox label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
+.empty{color:var(--muted);max-width:52ch;margin:16px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.tools .btn{padding:8px 18px;font-size:15px}
+.entries{list-style:none;margin:0;padding:0}
+.entry{padding:22px 0;border-bottom:1px solid var(--line)}
+.entry .topic{font-size:14px;color:var(--muted);margin:0 0 4px}
+.entry .eq{font-family:var(--display);font-weight:650;font-size:21px;line-height:1.2;margin:0 0 10px}
+.entry .ea{margin:0;max-width:68ch;white-space:pre-wrap}
+.entry .foot{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:14px;color:var(--muted)}
+.entry .foot button{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){
+  dialog[open]{animation:none}
+  .draw,.bar i{transition:none}
+  .draw:hover{transform:none}
+}
+
+.playback{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.playback a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.playback audio{flex:1 1 220px;min-width:0;max-width:100%;height:40px}
+.entry audio{display:block;width:100%;max-width:420px;height:36px;margin-top:10px}
+
+details.hint{border:1px dashed var(--line,#c9c4b8);border-radius:14px;padding:10px 14px}
+details.hint summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+details.hint summary::-webkit-details-marker{display:none}
+details.hint summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:14px;line-height:1}
+details.hint[open] summary::before{content:"\2212"}
+details.hint p{margin:8px 0 0;line-height:1.55}
+.tech b{display:inline-block;background:var(--signal);color:#2A1D00;border-radius:999px;padding:2px 12px;font-size:14px;margin-right:6px}
+.chain{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.chain li{position:relative;padding:8px 12px 8px 14px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;line-height:1.45}
+.chain li+li::before{content:"↓";position:absolute;left:-12px;top:-14px;font-size:14px;color:var(--accent)}
+.frame{font-size:15px;color:var(--muted)}
+.frame i{font-style:normal;color:var(--ink);font-weight:600}
+.howto{margin-top:18px}
+.howto ul{margin:8px 0 0;padding-left:20px}.howto li{margin:4px 0}
+.vocab{list-style:none;margin:10px 0 2px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px 20px}
+.vocab.grammar{grid-template-columns:1fr;gap:14px}
+.vocab span{display:block;margin-top:2px;font-size:16px;line-height:1.45}
+.vocab b{display:block;color:var(--ink);font-weight:600;font-size:16px;line-height:1.35}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Part 3 · Quý 3/2026</h1>
+    <p class="lede">Draw a random IELTS Speaking Part 3 question, answer it out loud, then write down what you said.</p>
+    <p class="lede vi" lang="vi">Bốc một câu hỏi Part 3 ngẫu nhiên, nói to câu trả lời, rồi viết lại những gì em đã nói. Mỗi lần nói sẽ được ghi âm lại để em tải về và gửi cho giáo viên.</p>
+  </header>
+
+  <section class="stage">
+    <div>
+      <div class="deck">
+        <button class="draw" id="draw" type="button">
+          <span class="mark" aria-hidden="true">?</span>
+          <span>
+            <span class="big">Draw a question</span>
+            <span class="sub" id="left"></span>
+          </span>
+        </button>
+      </div>
+      <p class="note" id="note" role="status"></p>
+    </div>
+
+    <div class="panel">
+      <div>
+        <h2>Topics</h2>
+        <div class="chips" id="chips"></div>
+        <p class="hint">Pick one or more topics, or leave "All topics" on. Chọn chủ đề hoặc để tất cả.</p>
+      </div>
+      <div>
+        <h2>Speaking time</h2>
+        <div class="seg" id="seg" role="group" aria-label="Speaking time"></div>
+        <p class="hint">A Part 3 answer usually lasts 30 to 45 seconds.</p>
+      </div>
+      <details class="hint howto">
+        <summary>Cách phát triển ý cho câu trả lời Part 3</summary>
+        <ul lang="vi">
+          <li><b>Ví dụ → Phân tích:</b> nêu ý chính, đưa một ví dụ cụ thể, rồi giải thích ví dụ đó cho thấy điều gì.</li>
+          <li><b>So sánh:</b> dùng với câu hỏi về xưa và nay, người trẻ và người già, thành phố và nông thôn, A hay B.</li>
+          <li><b>Giả sử:</b> tưởng tượng một tình huống "If ..., ... would ..." rồi suy ra hệ quả.</li>
+          <li><b>Nguyên nhân → Kết quả:</b> nối ý thành chuỗi: lý do → dẫn đến → kết quả.</li>
+          <li><b>Hai mặt:</b> nêu mặt tốt, mặt chưa tốt, rồi đưa ý kiến của em.</li>
+        </ul>
+        <p>Mỗi câu hỏi có gợi ý riêng cho biết nên dùng cách nào, chia thành từng bước, mỗi bước nói 1 câu.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="log" aria-labelledby="loghead">
+    <div class="log-head">
+      <h2 id="loghead">Your answers</h2>
+      <div class="namebox">
+        <label for="name">Your name (added when you copy)</label>
+        <input id="name" type="text" maxlength="60" autocomplete="name" placeholder="Nguyen Van A">
+      </div>
+    </div>
+    <p class="empty" id="empty">No answers yet. Draw a question, speak, then save your answer and it will appear here.</p>
+    <div class="tools" id="tools" hidden>
+      <button class="btn primary" id="copyAll" type="button">Copy all answers</button>
+      <button class="btn ghost" id="clearAll" type="button">Clear all</button>
+    </div>
+    <ul class="entries" id="entries"></ul>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="qtext">
+  <div class="cue">
+    <div class="cue-top">
+      <span class="tag" id="qtopic"></span>
+      <button type="button" id="hear">Hear it</button>
+      <button type="button" class="x" id="close" aria-label="Close">&times;</button>
+    </div>
+    <p class="q" id="qtext"></p>
+  </div>
+  <div class="dbody">
+    <div class="timer">
+      <div class="clock" id="clock">0:45</div>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" class="btn primary" id="speak">Start speaking</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p class="mic" id="micStatus" role="status"></p>
+    <div class="playback" id="playback" hidden>
+      <audio id="play" controls preload="metadata"></audio>
+      <a class="btn ghost" id="dlAudio" download>Download recording</a>
+    </div>
+    <details class="hint" id="hintBox">
+      <summary>Gợi ý ý tưởng (cách triển khai)</summary>
+      <p class="tech" id="tech"></p>
+      <ol class="chain" id="hint"></ol>
+      <p class="frame" id="frame"></p>
+    </details>
+    <details class="hint" id="vocabBox">
+      <summary>Gợi ý từ vựng</summary>
+      <ul class="vocab" id="vocab"></ul>
+    </details>
+    <details class="hint" id="grammarBox">
+      <summary>Gợi ý cấu trúc câu</summary>
+      <ul class="vocab grammar" id="grammar"></ul>
+    </details>
+    <div>
+      <label class="lab" for="ans">Your answer</label>
+      <textarea id="ans" placeholder="Your spoken words appear here, or type your answer."></textarea>
+    </div>
+    <div class="meta">
+      <div class="starters" id="starters" aria-label="Sentence starters"></div>
+      <span id="wc">0 words</span>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="skip">Skip question</button>
+      <button type="button" class="btn primary" id="save">Save answer</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- question bank ---------- */
+var BANK = {
+  "Friendship & first impressions": [
+    "What can we do to leave a good impression on people we meet for the first time?",
+    "What should we not talk about when we meet a person for the first time?",
+    "How do people make friends in your country?",
+    "On what occasions do people like to make friends?",
+    "Is it important to have the same hobbies and interests when making friends?",
+    "What qualities make true friends?",
+    "Do you still keep in touch with your friends from childhood? Why or why not?",
+    "Do you think online social media will replace face-to-face communication?",
+    "How important is childhood friendship to children?"
+  ],
+  "Generations & family": [
+    "What can young and old people learn from each other?",
+    "Has old people's quality of life improved compared to the past?",
+    "Why is there a generation gap between the young and the old?",
+    "What do old people usually do in their daily life?",
+    "How do people get along in a big family?"
+  ],
+  "Happiness, pride & praise": [
+    "Should teachers know what children are doing all the time?",
+    "Do you think teachers are able to spot unhappy children?",
+    "How can the arts spread positive emotions in society?",
+    "When do you think people are happiest?",
+    "What kinds of achievements make people feel proud?",
+    "Do young people feel proud of the same things as older people?",
+    "Is it important for parents to praise their children?",
+    "Why do some people find it difficult to accept praise?",
+    "Is it better to be proud of yourself or to receive recognition from others?",
+    "Can being too proud of yourself have negative effects?"
+  ],
+  "Decisions, changes & opinions": [
+    "When do most children begin to make their own decisions?",
+    "How can we tell the difference between an important and an easy decision?",
+    "Do you think it is a good idea to make a small decision every day?",
+    "What if people in a group have different opinions on a decision?",
+    "Which is better, to make a decision quickly or slowly?",
+    "Is it easier for young people to change?",
+    "How can people change their daily routine if they want to?",
+    "What are the disadvantages when people keep making changes?",
+    "Why do people change their opinions?",
+    "Is it easy for people to admit they were wrong?",
+    "Should people always stick to their own opinions?",
+    "Is it important to be flexible in life?",
+    "How can people deal with unexpected changes?",
+    "Why are many young people unwilling to follow their parents' advice?"
+  ],
+  "Fame, celebrities & interviews": [
+    "Is it always good to be a popular student at school?",
+    "Why are some students popular?",
+    "What kinds of people are usually interviewed?",
+    "Why do some people dislike being interviewed?",
+    "Why do some people think interviews are a waste of time?",
+    "What should people do to prepare for a job interview?",
+    "Why do companies use celebrities in advertisements?",
+    "Do celebrity advertisements influence consumers?",
+    "What makes an advertisement effective?",
+    "Should there be stricter control of advertising?"
+  ],
+  "Success, business & careers": [
+    "Is it difficult to do business in today's world?",
+    "How can companies help protect the environment?",
+    "Does money equal success?",
+    "Would you like to start a family business?",
+    "What are the advantages and disadvantages of family businesses?",
+    "Why do some people choose to work in the medical field?",
+    "Do you think medical professionals are valued in society?",
+    "Which profession is more important: doctors or nurses?",
+    "How can technology influence medical professions in the future?",
+    "What qualities are essential for someone to succeed in a medical profession?"
+  ],
+  "Education, skills & languages": [
+    "What skills should children learn before they go to school?",
+    "What are the differences between learning in a group and learning by yourself?",
+    "What are the differences between the way adults learn and the way children learn?",
+    "Is it easier for children to learn new skills than for adults?",
+    "Can a child learn skills from another child?",
+    "Do you think children are born smart or learn to become smart?",
+    "Why does modern society need talents of all kinds?",
+    "At what age should children start learning a foreign language?",
+    "Which skill is more important, speaking or writing?",
+    "Does a person still need to learn other languages if he or she is good at English?",
+    "Do you think minority languages will disappear?",
+    "What difficulties do people face when learning a language?"
+  ],
+  "Memory & history": [
+    "What do people need to remember in their daily lives?",
+    "What can we learn from history?",
+    "Why do some people have a better memory than others?",
+    "Which can help people remember things better, words or photos?",
+    "Can technology help people remember things better? How?",
+    "Do you think children should begin learning history from an early age?",
+    "How do children learn history before they attend school?",
+    "Is it important to learn how people in the past lived their lives?",
+    "Should people learn ancient history before modern history?"
+  ],
+  "Media, news & social media": [
+    "What kind of topics do young people like to talk about today?",
+    "What would happen if the listener didn't listen carefully?",
+    "How can we tell if a listener is listening carefully?",
+    "What kinds of things are popular on social media?",
+    "What are the advantages and disadvantages of using social media?",
+    "What do you think of making friends on social networks?",
+    "How do people usually get local news nowadays?",
+    "Is local news more important than international news? Why?",
+    "Why are some news stories more popular than others?",
+    "Does social media affect the way people receive news?"
+  ],
+  "Gifts, parties & special food": [
+    "When do people normally send gifts to others?",
+    "Is it easy to choose clothes as gifts?",
+    "Will people feel happy when receiving an expensive gift?",
+    "Why do people like having parties after special events?",
+    "Do people prefer large parties or small gatherings?",
+    "What makes a party enjoyable?",
+    "Do you think people spend too much money on parties?",
+    "What are the differences between special food in Vietnam and in foreign countries?",
+    "Should special food be easily available?",
+    "Which food is generally popular in your country?"
+  ],
+  "Money, shopping & service": [
+    "Should schools teach children how to manage money from a young age?",
+    "Should parents teach their children to spend money freely or to save money?",
+    "Is it easier to spend money or save money?",
+    "What kinds of things do people usually save money for?",
+    "What are the differences between the service in large shops and small stores?",
+    "What do people do when they get bad service?",
+    "What are the qualities of a good restaurant?",
+    "How do people spend their leisure time in Vietnam?"
+  ],
+  "Technology, pressure & daily life": [
+    "What kinds of technological problems do people often face?",
+    "How has technology made people's lives easier?",
+    "Do you think people depend too much on technology nowadays?",
+    "What should people do when technology fails?",
+    "How do you balance life and work?",
+    "What kinds of things make people feel pressured?",
+    "Why do some people like to stay up late?",
+    "Is it good to arrive early in any situation?",
+    "Which vehicles are more likely to be in a traffic jam, cars or buses?"
+  ],
+  "Travel, photos & tourism": [
+    "Why are some people keen on taking photos?",
+    "Do you think it's OK to take photos everywhere?",
+    "Why do tourists like taking photos while they are travelling?",
+    "Can you trust other people's travel journals on the Internet?",
+    "What factors affect how people feel about travel?",
+    "Why do people dislike long journeys?",
+    "What can people do to make a long journey more enjoyable?",
+    "Do you think travelling by public transport will become more popular in the future?",
+    "Why do you think people usually travel?",
+    "Do rivers and lakes attract tourists?"
+  ],
+  "Places, housing & environment": [
+    "Do you think there should be many natural places in cities?",
+    "Do you think staying in a natural place would help change people's mood?",
+    "Which is more important, protecting the environment or developing the economy?",
+    "Why do people like going to quiet places?",
+    "Why is it difficult for people to find quiet places in cities?",
+    "Do you think music is important in public places?",
+    "Is it better to rent or to buy a place to live in?",
+    "What's the difference between the city and the countryside?",
+    "Do you think people in the countryside are friendlier than people in the city?",
+    "Why do some people prefer planting food themselves?",
+    "Why do some people get bored easily?"
+  ],
+  "Rules, laws & being organised": [
+    "Do you think school rules are important?",
+    "How can parents help their children understand and follow rules?",
+    "What are the rules people should obey at work?",
+    "What is the purpose of punishment?",
+    "Why do some people refuse to abide by rules?",
+    "Why is it important for people to be organised?",
+    "Are organised people more likely to be successful at work or in their studies?",
+    "Do you think it is important for managers to be organised?",
+    "Does everything need to be well prepared?",
+    "Do people need others' help when organising things?"
+  ],
+  "Films, books & handmade things": [
+    "What kinds of movies are the most popular in Vietnam?",
+    "What are the differences between watching movies at home and in a cinema?",
+    "Are movies more likely to help people become more creative than books?",
+    "Can movies help people better understand the cultural background of a country?",
+    "Why do children enjoy stories about animals?",
+    "What can people learn from animal stories?",
+    "Do you think handmade is a good thing?",
+    "Is traditional craftsmanship important to the country's industry?",
+    "What can handmade products bring to tourist attractions?"
+  ],
+  "Sports, teamwork & leadership": [
+    "What kinds of sports events are broadcast on TV in your country?",
+    "Do people in your country enjoy watching football games?",
+    "Does encouragement from the audience have an impact on athletes?",
+    "What are the characteristics of a good leader?",
+    "What happens if you don't have a good leader?",
+    "Why do some people not like teamwork?",
+    "Do you think young people are suitable for teamwork?"
+  ]
+};
+var STARTERS = ["I'd say","The main reason is that","For example,","On the other hand,","Compared with the past,","In the future,"];
+var TIMES = [30,45,60,90];
+
+var TOPICS = Object.keys(BANK);
+var QUESTIONS = [];
+var HINTS = {"Friendship & first impressions": [["VD", "Trả lời: smile, eye contact, listen carefully → Ví dụ: ngày đầu đi làm, chào đồng nghiệp bằng tên → Phân tích: people feel respected → they trust you more → Kết luận: first impressions last"], ["GS", "Trả lời: avoid salary, age, weight, politics → Giả sử: if you ask a stranger about their salary → they feel awkward → the conversation ends → Thay vào đó: hobbies, travel, food"], ["SS", "Ngày xưa: neighbours, school → Bây giờ: social media, clubs, apps → Phân tích: easier to meet people → but friendships may be less deep"], ["VD", "Trả lời: new school, parties, trips → Ví dụ: on a trip everyone is relaxed → Phân tích: people are more open → easy to start a conversation"], ["HM", "Mặt tốt: shared hobbies → easy to talk → spend time together → Mặt khác: different interests → learn new things → Kết luận: helpful but not essential, values matter more"], ["VD", "Trả lời: loyalty, honesty, support → Ví dụ: a friend helps you when you fail an exam → Phân tích: shows they care when it matters → true friendship"], ["NK", "Nguyên nhân: move to another city, busy studying → Kết quả: lose touch → Giải pháp: social media → keep in contact → meet at Tet"], ["SS", "Online: fast, convenient → Face-to-face: emotions, body language → Phân tích: messages can be misunderstood → Kết luận: online supports, can't replace"], ["NK", "Childhood friends → learn to share, solve conflicts → build social skills, confidence → easier to make friends as adults"]], "Generations & family": [["VD", "Người trẻ → dạy công nghệ: Ví dụ: teach grandparents to video call → Người già → dạy kinh nghiệm: patience, saving money → Phân tích: both sides benefit"], ["SS", "Ngày xưa: work until old age, poor healthcare → Bây giờ: pensions, better hospitals, live longer → Nhưng: loneliness when children move away"], ["NK", "Nguyên nhân: technology, different values, fast-changing lifestyle → Kết quả: misunderstandings about music, fashion, careers → Giải pháp: talk more, listen"], ["SS", "Thành phố: exercise in parks, join clubs → Nông thôn: gardening, look after grandchildren → Phân tích: both stay active and social"], ["GS", "Ví dụ: three generations in one house → Giả sử: if nobody shares the housework → arguments → Giải pháp: share chores, respect privacy → harmony"]], "Happiness, pride & praise": [["HM", "Mặt tốt: watching children → keep them safe → Mặt khác: no privacy → children feel controlled → lose trust → Kết luận: balance"], ["NK", "Nguyên nhân: big classes, children hide feelings → Kết quả: teachers miss the signs → Giải pháp: notice changes (quiet, falling grades) → talk to parents"], ["VD", "Ví dụ: a concert, a funny film → Phân tích: people laugh together → feel connected → positive energy spreads in society"], ["VD", "Trả lời: with loved ones, after achieving a goal → Ví dụ: graduation day with family → Phân tích: feel proud + supported → happiest"], ["VD", "Ví dụ: passing a hard exam, winning a match, getting a job → Phân tích: the harder the challenge → the prouder people feel"], ["SS", "Người trẻ: grades, likes on social media, looks → Người lớn tuổi: family, children's success, career → Phân tích: priorities change with age"], ["HM", "Mặt tốt: praise → confidence → motivation → Mặt khác: too much praise → spoiled → can't handle failure → Kết luận: praise effort, not only results"], ["NK", "Nguyên nhân: modesty in Asian culture, low confidence → Kết quả: feel embarrassed → deny the compliment → Ví dụ: 'No, it was nothing'"], ["SS", "Tự hào về bản thân: lasts longer, inner motivation → Được người khác công nhận: encouraging but temporary → Kết luận: self-pride is more important"], ["GS", "Giả sử: if someone thinks they are perfect → ignore advice → stop improving → others dislike them → Kết luận: confidence yes, arrogance no"]], "Decisions, changes & opinions": [["VD", "Trả lời: teenagers → Ví dụ: choose clothes, friends, subjects → Phân tích: parents guide at first → children learn responsibility step by step"], ["SS", "Quyết định quan trọng: long-term effects, money, other people → Quyết định dễ: no serious results → Ví dụ: career vs lunch"], ["NK", "Make small choices daily → practise → more confident → better at big decisions later"], ["VD", "Ví dụ: a group project with different ideas → Cách: discuss, vote, compromise → Phân tích: everyone feels respected → work goes smoothly"], ["SS", "Nhanh: small things, emergencies → Chậm: career, buying a house → Phân tích: it depends on how important the decision is"], ["SS", "Người trẻ: flexible, curious, fewer habits → Người lớn tuổi: set in their ways → Nhượng bộ: some old people love change too"], ["VD", "Ví dụ: want to get up earlier → Cách: set an alarm 10 minutes earlier each week → Phân tích: small steps → easier to keep the habit"], ["GS", "Giả sử: someone changes jobs every few months → never gains real skills → unstable income → stress → Kết luận: too much change is harmful"], ["NK", "Nguyên nhân: new information, experience, friends' influence → Kết quả: change opinions → Ví dụ: tried a new food and started to like it"], ["NK", "Nguyên nhân: pride, fear of losing face → Kết quả: hard to admit mistakes → Giải pháp: see mistakes as learning"], ["HM", "Giữ ý kiến: shows confidence → Nhưng: stubborn → miss better ideas → Kết luận: keep core values, stay open-minded"], ["GS", "Ví dụ: COVID, sudden rain on a trip → Giả sử: if people are not flexible → panic, stress → Kết luận: flexibility helps us cope"], ["VD", "Ví dụ: flight cancelled → Cách: stay calm, backup plan, ask for help → Phân tích: problem solved faster, less stress"], ["NK", "Nguyên nhân: want independence, generation gap, outdated advice → Kết quả: ignore parents → Nhượng bộ: parents still have valuable experience"]], "Fame, celebrities & interviews": [["HM", "Mặt tốt: confidence, many friends → Mặt khác: pressure to look perfect, distracted from studying → Kết luận: not always good"], ["VD", "Lý do: good looks, humour, sports, high grades → Ví dụ: a funny classmate → Phân tích: people enjoy being around them → popular"], ["VD", "Ví dụ: celebrities, politicians, experts, job applicants → Phân tích: the public wants information / companies want the right person"], ["NK", "Nguyên nhân: nervous, protect privacy, afraid of being misquoted → Kết quả: refuse interviews → Ví dụ: celebrities and journalists"], ["HM", "Lý do cho rằng phí thời gian: short, can't show real ability → Nhưng: still the best way to meet the person → Kết luận: useful but not perfect"], ["VD", "Cách: research the company, practise answers, dress well → Ví dụ: a friend practised with me → Phân tích: more confident → better result"], ["NK", "Celebrity → attention + trust → fans copy their idols → buy the product → more sales"], ["GS", "Giả sử: a famous singer advertises a drink → young fans buy it → Phân tích: influence is strong → but some buy things they don't need"], ["VD", "Yếu tố: catchy slogan, emotion, clear message → Ví dụ: a Tet advert about family → Phân tích: touches feelings → people remember the brand"], ["GS", "Giả sử: no control → misleading ads, junk food ads for kids → unhealthy habits → Kết luận: stricter rules, especially for children"]], "Success, business & careers": [["SS", "Ngày xưa: less competition, local customers → Bây giờ: fierce competition, high costs → Nhưng: easier to sell online"], ["VD", "Cách: cut plastic packaging, recycle, renewable energy → Ví dụ: coffee shops use paper straws → Phân tích: less waste, better image"], ["HM", "Tiền: comfortable life, freedom → Nhưng: health, family, happiness matter more → Ví dụ: rich but stressed people → Kết luận: money ≠ success"], ["GS", "Giả sử: if I opened a family café → trust each other, flexible hours → but arguments about money → Kết luận: yes/no + lý do"], ["HM", "Ưu: trust, flexibility, pass on to children → Nhược: conflicts, mix work and family → Ví dụ: family restaurants"], ["NK", "Lý do: want to help people, stable job, family tradition → Kết quả: choose medicine → Phân tích: meaningful but hard work"], ["HM", "Được tôn trọng: save lives, especially after COVID → Nhưng: underpaid, overworked → Kết luận: should be valued more"], ["SS", "Bác sĩ: diagnose, treat → Y tá: care for patients every day → Phân tích: different roles, equally important → hospital needs both"], ["GS", "Giả sử: AI diagnoses diseases → faster, more accurate → but patients still need the human touch → doctors use AI as a tool"], ["VD", "Phẩm chất: patience, calm, knowledge, compassion → Ví dụ: a nurse comforting a scared child → Phân tích: patients feel safe → recover better"]], "Education, skills & languages": [["VD", "Kỹ năng: dress themselves, share, say please, simple counting → Phân tích: easier to adapt to school → more confident"], ["SS", "Học nhóm: exchange ideas, teamwork → Học một mình: focus, own pace → Ví dụ: group projects vs exam revision"], ["SS", "Trẻ em: learn through play, curiosity → Người lớn: clear purpose, experience, less time → Phân tích: different motivation"], ["HM", "Có: children's brains, more time, no fear of mistakes → Nhưng: adults are more disciplined → Kết luận: depends on the skill"], ["VD", "Ví dụ: an older child teaches a younger one to ride a bike → Phân tích: same language, less pressure → learn faster"], ["HM", "Bẩm sinh: some talent → Nhưng: effort and environment matter more → Ví dụ: hard-working students improve fast"], ["NK", "Society has many jobs (doctors, artists, engineers) → need different talents → more innovation → economy grows"], ["SS", "Học sớm (5-7 tuổi): better pronunciation, natural → Học muộn: more effort → Nhượng bộ: not too early, children need their mother tongue first"], ["SS", "Nói: daily communication → Viết: work, study, emails → Kết luận: depends on the purpose → ví dụ công việc"], ["GS", "Giả sử: you speak English + Japanese → more job opportunities, understand culture better → Kết luận: yes, other languages are still useful"], ["NK", "Globalisation → young people use English/main language → minority languages used less → may disappear → Giải pháp: teach at school"], ["VD", "Khó khăn: pronunciation, grammar, lack of practice → Ví dụ: Vietnamese learners and ending sounds → Phân tích: need speaking practice daily"]], "Memory & history": [["VD", "Cần nhớ: passwords, appointments, birthdays → Ví dụ: forget a friend's birthday → Phân tích: they feel upset → use reminders"], ["NK", "Learn about the past → understand mistakes (wars) → avoid repeating them → feel proud of national identity"], ["NK", "Nguyên nhân: genes, enough sleep, practice, interest → Kết quả: better memory → Ví dụ: students who sleep well remember lessons"], ["SS", "Ảnh: visual, quick to recall → Chữ: details, explanations → Kết luận: photos for feelings, words for facts"], ["HM", "Có: reminders, notes, photos → Nhưng: rely too much → brain gets lazy → Ví dụ: can't remember phone numbers anymore"], ["NK", "Learn history early through stories → interest + identity → understand values → become responsible citizens"], ["VD", "Cách: grandparents' stories, cartoons, museums, festivals → Ví dụ: Hung Kings festival → Phân tích: learn naturally, not boring"], ["GS", "Giả sử: people lived without electricity → we appreciate modern life → understand traditions better"], ["SS", "Lịch sử cổ đại trước: chronological order, easy to follow → Lịch sử hiện đại: feels more relevant → Kết luận: ý kiến của em"]], "Media, news & social media": [["VD", "Chủ đề: games, idols, fashion, social media trends → Ví dụ: K-pop, TikTok trends → Phân tích: reflects what they care about"], ["NK", "Listener doesn't listen → miss information → misunderstanding → argument → Ví dụ: wrong meeting time"], ["VD", "Dấu hiệu: eye contact, nodding, asking follow-up questions → Ngược lại: looking at the phone → not listening"], ["VD", "Nội dung: short videos, memes, celebrity news, trends → Phân tích: quick, funny, easy to share → go viral"], ["HM", "Ưu: keep in touch, information, entertainment → Nhược: addiction, fake news, cyberbullying → Kết luận: use wisely"], ["HM", "Ưu: meet people worldwide, easy → Nhược: fake profiles, scams → Kết luận: be careful with personal information"], ["SS", "Ngày xưa: local newspapers, TV, neighbours → Bây giờ: Facebook, news apps → Phân tích: faster but less reliable"], ["SS", "Tin địa phương: affects daily life (traffic, weather) → Tin quốc tế: bigger picture → Kết luận: both matter for different reasons"], ["NK", "Shocking, emotional, about celebrities → people curious → share more → spread faster"], ["NK", "Social media → news in real time → fast but fake news spreads → people need to check the source"]], "Gifts, parties & special food": [["VD", "Dịp: birthdays, Tet, weddings, Teachers' Day → Ví dụ: lucky money at Tet → Phân tích: show love and appreciation"], ["GS", "Giả sử: buy a shirt for a friend → wrong size, not their style → they never wear it → Giải pháp: gift card, ask first"], ["HM", "Có: feel valued → Nhưng: feel obliged to return an expensive gift → Kết luận: it's the thought that counts"], ["NK", "After exams, graduation, promotions → want to celebrate + relax + thank people → parties"], ["SS", "Tiệc lớn: lively, meet many people → Tụ họp nhỏ: cosy, real conversations → Kết luận: depends on personality"], ["VD", "Yếu tố: good food, music, good company → Ví dụ: a birthday with close friends and games → Phân tích: everyone joins in"], ["HM", "Có: weddings cost a fortune, show off → Nhưng: special moments deserve celebration → Giải pháp: simple party"], ["SS", "Việt Nam: bánh chưng at Tet, sticky rice → Nước ngoài: turkey at Christmas, birthday cake → Giống nhau: family, tradition"], ["GS", "Giả sử: bánh chưng sold every day → lose special meaning → Tet less exciting → Kết luận: some food should stay special"], ["VD", "Món: phở, bánh mì, rice dishes → Phân tích: cheap, tasty, quick → popular with all ages"]], "Money, shopping & service": [["GS", "Giả sử: children never learn about money → overspend, debt later → Kết luận: yes, teach early with pocket money"], ["HM", "Tiết kiệm: security, future → Chi tiêu: enjoy life now → Kết luận: teach both, balance"], ["NK", "Online shopping + ads + discounts → easy to spend → hard to save → need self-control"], ["VD", "Mục đích: house, car, education, travel, emergencies → Ví dụ: save for university → Phân tích: plan for the future"], ["SS", "Cửa hàng lớn: professional, many choices → Cửa hàng nhỏ: friendly, personal, know regular customers"], ["VD", "Phản ứng: complain, ask for a refund, leave bad reviews → Ví dụ: cold food at a restaurant → Phân tích: shop loses customers"], ["VD", "Phẩm chất: tasty food, clean, friendly staff, fair prices → Ví dụ: a local phở shop → Phân tích: people come back"], ["SS", "Ngày xưa: visit relatives, play outside → Bây giờ: coffee shops, phones, travel → Phân tích: more choices, less face-to-face"]], "Technology, pressure & daily life": [["VD", "Vấn đề: slow Internet, dead battery, forgotten passwords, viruses → Ví dụ: laptop crashes before a deadline → stress"], ["SS", "Ngày xưa: go to the bank, write letters → Bây giờ: online banking, messaging → Phân tích: save time and effort"], ["HM", "Có: can't live without phones, maps → Hệ quả: short attention span → Nhưng: technology is useful → Kết luận: use it wisely"], ["VD", "Cách: stay calm, restart, back up files, ask for help → Phân tích: problem solved faster"], ["VD", "Cách: schedule, switch off phone after work, hobbies, exercise → Phân tích: less stress, more energy"], ["NK", "Nguyên nhân: exams, deadlines, parents' expectations, social media comparison → Kết quả: stress, sleep problems"], ["NK", "Nguyên nhân: quiet at night, games, work → Kết quả: tired next day, health problems"], ["HM", "Có: good impression, less stress → Nhưng: too early at a party → awkward → Kết luận: depends on the situation"], ["SS", "Ô tô: one person per car, take up space → Xe buýt: carry many people, bus lanes → Kết luận: cars more likely"]], "Travel, photos & tourism": [["NK", "Want to keep memories + share on social media → take photos → look back later"], ["GS", "Giả sử: take photos in a temple or of strangers → disrespectful, invade privacy → Kết luận: ask permission first"], ["VD", "Lý do: beautiful scenery, memories, show friends → Ví dụ: photos at Ha Long Bay → Phân tích: relive the trip later"], ["HM", "Có: useful tips → Nhưng: sponsored posts, exaggerated → Kết luận: read many reviews before trusting"], ["VD", "Yếu tố: weather, money, companions, safety → Ví dụ: rain all week ruins a beach trip"], ["NK", "Long journey → tired, bored, carsick, delays → people dislike it"], ["VD", "Cách: music, podcasts, films, snacks, sleep, good friends → Phân tích: time passes faster"], ["GS", "Giả sử: more metro lines, cheaper tickets → more people use them → less traffic, less pollution"], ["NK", "Stress from work → want to escape routine → relax, explore cultures → come back with energy"], ["VD", "Ví dụ: Hoan Kiem Lake, Mekong River → hoạt động: boat trips, photos → Phân tích: beautiful scenery attracts tourists"]], "Places, housing & environment": [["NK", "Cities → crowded, polluted → need parks → fresh air, relaxation → better health"], ["VD", "Ví dụ: walk in the park after work → feel calmer → Phân tích: nature reduces stress"], ["HM", "Kinh tế: jobs, development → Môi trường: long-term health → Kết luận: sustainable development, both"], ["NK", "Noisy life + stress → want peace → go to quiet places → clear their mind"], ["NK", "Traffic, construction, dense population → hard to find quiet places in cities"], ["HM", "Có: creates atmosphere in shops, cafés → Nhưng: too loud → disturbs people → Kết luận: soft background music"], ["SS", "Thuê: flexible, cheaper now → Mua: stability, investment → Ở Việt Nam: people prefer buying"], ["SS", "Thành phố: jobs, facilities, busy → Nông thôn: peaceful, fresh air, fewer jobs"], ["HM", "Có thể: close-knit community, know neighbours → Nhưng: city people are kind too, just busy"], ["NK", "Worry about chemicals → grow their own food → safe food + relaxing hobby"], ["NK", "Social media, short videos → short attention span → bored easily → Giải pháp: try new hobbies"]], "Rules, laws & being organised": [["GS", "Giả sử: no school rules → students late, noisy → chaos → Kết luận: rules are important but shouldn't be too strict"], ["VD", "Cách: explain reasons, set an example, praise good behaviour → Ví dụ: parents wear helmets → children copy"], ["VD", "Quy định: be on time, respect colleagues, keep information private → Phân tích: work runs smoothly"], ["NK", "Punishment → understand consequences → prevent bad behaviour → protect society"], ["NK", "Nguyên nhân: rules seem unfair, rebellious, no punishment → Kết quả: break rules"], ["NK", "Organised → save time → less stress → more productive"], ["HM", "Có: meet deadlines, plan well → Nhưng: creativity also matters → Kết luận: helps a lot but not everything"], ["GS", "Giả sử: a disorganised manager → missed deadlines → team confused → Kết luận: very important"], ["SS", "Việc quan trọng (wedding, exam): prepare carefully → Việc nhỏ (picnic): be spontaneous → Kết luận: not everything"], ["VD", "Ví dụ: organising a class party → share tasks → faster, more ideas → Kết luận: yes, need help"]], "Films, books & handmade things": [["VD", "Thể loại: comedies, horror, romance, Korean dramas → Phân tích: people want to relax and laugh"], ["SS", "Ở nhà: cheap, flexible, pause → Rạp: big screen, sound, atmosphere → Kết luận: depends on the film"], ["SS", "Sách: imagination, picture scenes → Phim: visual ideas, special effects → Kết luận: books help creativity more"], ["HM", "Có: food, festivals, history, lifestyle → Nhưng: stereotypes, not real life → Kết luận: helpful but not complete"], ["NK", "Cute animals, funny, simple stories → easy to understand → children love them"], ["VD", "Bài học: kindness, friendship, responsibility → Ví dụ: The Tortoise and the Hare → Phân tích: patience wins"], ["HM", "Ưu: unique, high quality, eco-friendly → Nhược: expensive, time-consuming → Kết luận: good thing"], ["NK", "Traditional crafts → jobs + culture + tourism → support the economy"], ["VD", "Ví dụ: Bat Trang pottery village → tourists buy souvenirs → local income + culture promoted"]], "Sports, teamwork & leadership": [["VD", "Ví dụ: football, SEA Games, badminton → Phân tích: football is the most popular"], ["VD", "Ví dụ: national team wins → people celebrate on the streets → Phân tích: football brings people together"], ["HM", "Có: motivation, confidence → Nhưng: pressure → mistakes → Kết luận: mostly positive"], ["VD", "Đặc điểm: decisive, fair, good communicator → Ví dụ: a class monitor → Phân tích: team trusts them"], ["GS", "Giả sử: no good leader → no direction → conflicts → missed deadlines → project fails"], ["NK", "Unequal workload, conflicts, prefer working alone → dislike teamwork"], ["HM", "Có: energy, fresh ideas, tech skills → Nhưng: lack experience → Kết luận: suitable with guidance"]]};
+var TECH = {"VD":["Ví dụ → Phân tích","For example, ... This shows that ... / That is why ..."],"SS":["So sánh","Compared with ..., ... / While A ..., B ... / A is more ... than B"],"GS":["Giả sử","If ..., ... would ... / Imagine if ..., then ..."],"NK":["Nguyên nhân → Kết quả","Because of ..., ... As a result, ... This leads to ..."],"HM":["Hai mặt","On the one hand, ... On the other hand, ... Overall, I think ..."]};
+/* vocabulary per question, same order as BANK: "phrase|phrase" */
+var VOCAB = {
+ "Friendship & first impressions": [
+  "make a good impression|keep eye contact|be a good listener|friendly body language",
+  "a sensitive topic|personal questions|feel awkward|make small talk",
+  "strike up a conversation|join a club|mutual friends|get to know someone",
+  "social gatherings|break the ice|meet new people|a welcoming atmosphere",
+  "have a lot in common|share an interest|bond over something|a different point of view",
+  "loyal|trustworthy|be there for someone|through thick and thin",
+  "stay in touch|lose touch with|drift apart|catch up with old friends",
+  "face-to-face communication|facial expressions|keep people connected|a sense of closeness",
+  "build social skills|learn to share|gain confidence|childhood memories"
+ ],
+ "Generations & family": [
+  "life experience|pass on knowledge|keep up with technology|give valuable advice",
+  "living standards|healthcare services|receive a pension|live longer",
+  "a generation gap|traditional values|see things differently|bridge the gap",
+  "do gentle exercise|look after grandchildren|retired people|chat with neighbours",
+  "an extended family|share the housework|respect each other's privacy|get on well with"
+ ],
+ "Happiness, pride & praise": [
+  "keep an eye on|personal space|ensure children's safety|build trust",
+  "notice the signs|hide their feelings|withdrawn|a crowded class",
+  "lift people's spirits|express emotions|bring people together|a source of inspiration",
+  "spend quality time with|achieve a goal|feel at ease|enjoy the little things",
+  "a sense of achievement|pass an important exam|get a promotion|overcome a challenge",
+  "academic results|raise a family|build a career|different priorities",
+  "boost a child's confidence|encourage good behaviour|praise effort|a spoiled child",
+  "modest|lack confidence|feel embarrassed|accept a compliment",
+  "self-esteem|gain recognition|inner motivation|seek approval from others",
+  "arrogant|look down on others|ignore feedback|stop improving"
+ ],
+ "Decisions, changes & opinions": [
+  "make their own choices|become independent|parental guidance|take responsibility for",
+  "a life-changing decision|long-term effects|weigh up the pros and cons|a minor choice",
+  "decision-making skills|build confidence|daily choices|learn from mistakes",
+  "reach an agreement|compromise|take a vote|respect different views",
+  "think it through|make a hasty decision|miss an opportunity|it depends on the situation",
+  "adapt to|open to new ideas|set in their ways|step out of your comfort zone",
+  "break a bad habit|take small steps|stick to a plan|set a realistic goal",
+  "feel unsettled|lose focus|a lack of stability|waste time and effort",
+  "change your mind|new evidence|be influenced by|see the other side",
+  "admit a mistake|swallow your pride|lose face|apologise sincerely",
+  "open-minded|stubborn|stand by your opinion|consider other viewpoints",
+  "flexible|adjust your plans|cope with change|things don't go as planned",
+  "stay calm|have a backup plan|ask for support|look on the bright side",
+  "make their own way|outdated advice|rebel against|have their best interests at heart"
+ ],
+ "Fame, celebrities & interviews": [
+  "be the centre of attention|peer pressure|live up to expectations|get distracted from studying",
+  "outgoing|have a good sense of humour|be good at sports|stand out from the crowd",
+  "public figures|an expert in the field|job applicants|share their stories",
+  "feel under pressure|protect their privacy|be misunderstood|camera-shy",
+  "rehearsed answers|judge someone's ability|a short meeting|practical skills",
+  "do some research on the company|dress appropriately|common interview questions|highlight your strengths",
+  "attract attention|a loyal fan base|promote a product|brand image",
+  "influence buying decisions|follow a trend|buy on impulse|be easily persuaded",
+  "a catchy slogan|a clear message|appeal to emotions|the target audience",
+  "misleading advertisements|strict regulations|false claims|protect consumers"
+ ],
+ "Success, business & careers": [
+  "fierce competition|start-up costs|sell online|take risks",
+  "cut down on plastic|renewable energy|eco-friendly products|reduce waste",
+  "financial success|job satisfaction|a meaningful life|money can't buy happiness",
+  "run a business|be your own boss|work alongside family|a steady income",
+  "trust each other|family conflicts|take over the business|separate work from family life",
+  "save lives|a stable career|follow in someone's footsteps|a rewarding job",
+  "be highly respected|underpaid|work long hours|make sacrifices",
+  "diagnose a disease|take care of patients|work as a team|play an equally important role",
+  "online consultations|make an accurate diagnosis|robotic surgery|the human touch",
+  "compassionate|work well under pressure|attention to detail|in-depth knowledge"
+ ],
+ "Education, skills & languages": [
+  "basic life skills|get dressed by themselves|good manners|follow instructions",
+  "exchange ideas|at your own pace|stay focused|rely on others",
+  "learn through play|have a clear purpose|be naturally curious|apply knowledge to work",
+  "pick up new skills quickly|be afraid of making mistakes|have more free time|self-discipline",
+  "copy each other|explain in simple words|learn from their peers|play together",
+  "be born with a talent|hard work pays off|a supportive environment|reach their full potential",
+  "a wide range of skills|contribute to society|creative thinkers|drive innovation",
+  "at an early age|native-like pronunciation|absorb a language|mother tongue",
+  "everyday communication|express yourself clearly|formal writing|go hand in hand",
+  "a global language|broaden your horizons|job opportunities|understand other cultures",
+  "die out|an ethnic minority|preserve a language|cultural identity",
+  "a limited vocabulary|complex grammar|a lack of practice|lose motivation"
+ ],
+ "Memory & history": [
+  "keep track of|important dates|meet a deadline|make a to-do list",
+  "learn from past mistakes|national identity|cultural heritage|historical events",
+  "have a good memory|train your brain|get enough sleep|it runs in the family",
+  "a visual learner|bring back memories|describe in detail|stick in your mind",
+  "set a reminder|store information|rely too much on|note-taking apps",
+  "national pride|spark children's interest|understand their roots|through storytelling",
+  "bedtime stories|historical cartoons|visit a museum|traditional festivals",
+  "way of life|appreciate what we have|face hardships|preserve traditions",
+  "in chronological order|ancient civilisations|feel more relevant|shape today's world"
+ ],
+ "Media, news & social media": [
+  "the latest trends|their idols|career plans|share common interests",
+  "cause a misunderstanding|miss key information|feel ignored|lead to an argument",
+  "nod your head|pay attention to|ask follow-up questions|respond appropriately",
+  "go viral|short videos|funny content|celebrity gossip",
+  "keep in contact with|be addicted to|spread fake news|cyberbullying",
+  "make friends online|a fake profile|share personal information|people from all over the world",
+  "word of mouth|news apps|local newspapers|stay up to date",
+  "affect our daily lives|current affairs|global issues|what's going on around us",
+  "an eye-catching headline|shocking stories|arouse curiosity|be widely shared",
+  "breaking news|a reliable source|in real time|check the facts"
+ ],
+ "Gifts, parties & special food": [
+  "special occasions|show appreciation|lucky money|exchange gifts",
+  "the right size|personal taste|go out of fashion|a gift card",
+  "it's the thought that counts|feel obliged to return the favour|sentimental value|a luxury item",
+  "celebrate a milestone|let your hair down|create lasting memories|express gratitude",
+  "a cosy atmosphere|an intimate gathering|a lively party|socialise with",
+  "good company|delicious food|party games|have a great time",
+  "show off|spend beyond their means|on a tight budget|a simple celebration",
+  "a traditional dish|sticky rice cake|symbolise|be served at festivals",
+  "lose its special meaning|all year round|look forward to|seasonal food",
+  "a staple food|street food|full of flavour|affordable"
+ ],
+ "Money, shopping & service": [
+  "manage money|pocket money|get into debt|financial literacy",
+  "the value of money|save for a rainy day|spend wisely|strike a balance",
+  "be tempted to buy|online shopping|self-control|the cost of living",
+  "buy a house|an emergency fund|higher education|plan for the future",
+  "customer service|well-trained staff|a personal touch|regular customers",
+  "make a complaint|leave a negative review|ask for a refund|speak to the manager",
+  "high-quality ingredients|reasonable prices|attentive staff|a clean environment",
+  "hang out with friends|unwind after work|go for a coffee|scroll through social media"
+ ],
+ "Technology, pressure & daily life": [
+  "a slow connection|run out of battery|forget a password|a software error",
+  "save time and effort|at the touch of a button|online banking|access information",
+  "be glued to the screen|can't live without|a short attention span|screen time",
+  "restart the device|back up your files|technical support|don't panic",
+  "work-life balance|manage your time|take regular breaks|set boundaries",
+  "a heavy workload|tight deadlines|high expectations|compare themselves with others",
+  "a night owl|peace and quiet|lack of sleep|have time for themselves",
+  "punctual|avoid rushing|show respect|be fashionably late",
+  "heavy traffic|rush hour|take up space|a bus lane"
+ ],
+ "Travel, photos & tourism": [
+  "capture a moment|look back on|photography skills|post photos online",
+  "invade someone's privacy|ask for permission|a sacred place|photos are not allowed",
+  "breathtaking scenery|a famous landmark|souvenir photos|relive the experience",
+  "a travel blogger|sponsored posts|exaggerate|read different reviews",
+  "travel companions|weather conditions|travel expenses|feel homesick",
+  "exhausting|get carsick|sit still for hours|flight delays",
+  "kill time|listen to podcasts|pack some snacks|take a nap",
+  "public transport|reduce traffic congestion|air pollution|convenient and affordable",
+  "escape the daily routine|explore new places|experience local culture|recharge your batteries",
+  "a tourist attraction|go on a boat trip|peaceful scenery|water activities"
+ ],
+ "Places, housing & environment": [
+  "green spaces|fresh air|city dwellers|improve mental health",
+  "clear your mind|relieve stress|be close to nature|in a better mood",
+  "economic growth|natural resources|sustainable development|create jobs",
+  "get away from the noise|collect your thoughts|concentrate better|a peaceful setting",
+  "noise pollution|densely populated|construction sites|be constantly busy",
+  "background music|create a pleasant atmosphere|disturb other people|keep the volume down",
+  "pay rent|own a property|a long-term investment|move around easily",
+  "the hustle and bustle|a slower pace of life|better facilities|rural areas",
+  "a close-knit community|hospitable|help each other out|keep to themselves",
+  "grow your own vegetables|free from chemicals|food safety|a relaxing hobby",
+  "do the same thing every day|lose interest quickly|instant entertainment|try something new"
+ ],
+ "Rules, laws & being organised": [
+  "maintain discipline|a safe learning environment|treat everyone fairly|overly strict",
+  "set a good example|explain the reasons behind|reward good behaviour|be consistent",
+  "arrive on time|follow the dress code|confidential information|respect your colleagues",
+  "teach someone a lesson|prevent bad behaviour|face the consequences|a second chance",
+  "break the rules|unreasonable|get away with it|selfish behaviour",
+  "stay on top of things|plan ahead|reduce stress|be more productive",
+  "prioritise tasks|hand in work on time|work efficiently|the key to success",
+  "assign tasks|lead by example|run smoothly|keep the team on track",
+  "be well prepared|leave room for|be spontaneous|avoid last-minute problems",
+  "share the workload|lend a hand|fresh ideas|organise an event"
+ ],
+ "Films, books & handmade things": [
+  "action films|romantic comedies|a box-office hit|have a happy ending",
+  "on the big screen|sound effects|in the comfort of your own home|pause the film",
+  "use your imagination|visual effects|inspire creativity|picture the scene",
+  "customs and traditions|gain an insight into|a stereotype|be based on a true story",
+  "adorable characters|talking animals|easy to follow|capture children's imagination",
+  "moral lessons|be kind to animals|the value of friendship|protect wildlife",
+  "one of a kind|handmade products|time-consuming|made with care",
+  "craft villages|skilled craftsmen|provide jobs for locals|export goods",
+  "buy souvenirs|attract visitors|support local people|reflect local culture"
+ ],
+ "Sports, teamwork & leadership": [
+  "a live broadcast|an international tournament|football matches|the national team",
+  "football fans|cheer for|take to the streets|bring the country together",
+  "cheer them on|boost their performance|home advantage|put pressure on",
+  "decisive|communicate clearly|inspire the team|take charge",
+  "lack direction|miss deadlines|low morale|fall apart",
+  "an unequal workload|clash with others|prefer working independently|do all the work",
+  "full of energy|share fresh ideas|lack experience|be willing to learn"
+ ]
+};
+/* grammar per question, same order as BANK: "pattern key:example|pattern key:example" */
+var PATTERNS = {
+ "by": "S + V + by + V-ing",
+ "if1": "If + S + V (present), S + will / can / may + V",
+ "if2": "If + S + V (past), S + would + V",
+ "avoid": "avoid + V-ing",
+ "make": "make + sb / sth + adj / V",
+ "used": "S + used to + V, but now + S + V",
+ "when": "When + S + V, S + V",
+ "sup": "one of the + superlative + plural noun",
+ "although": "Although + S + V, S + V",
+ "it": "It is + adj + (for sb) + to V",
+ "who": "someone / people + who + V",
+ "what": "What + (S) + V + is + noun",
+ "pp": "S + have / has + V3",
+ "while": "While + S + V, S + V",
+ "notas": "not as + adj + as",
+ "asas": "as + adj + as",
+ "help": "help + sb + to V",
+ "without": "without + noun",
+ "because": "because of + noun",
+ "themore": "The + comparative + S + V, the + comparative + S + V",
+ "tend": "S + tend to + V",
+ "find": "find it + adj + to V",
+ "ger": "V-ing (subject) + V",
+ "such": "noun + such as + examples",
+ "rather": "would rather + V + than + V",
+ "soth": "so + adj + that + S + V",
+ "let": "let + sb + V",
+ "wh": "..., which + V",
+ "instead": "Instead of + V-ing, S + V",
+ "dep": "It depends on + noun / wh-clause",
+ "more": "comparative + than",
+ "pass": "S + be + V3 (passive)",
+ "afraid": "be afraid of + V-ing",
+ "should": "S + should + V",
+ "unless": "S + V + unless + S + V",
+ "want": "want + to V",
+ "notonly": "not only ... but also ...",
+ "so": "S + V + so that + S + V",
+ "able": "will be able to + V",
+ "need": "need + to V",
+ "might": "S + might + V",
+ "inorder": "in order to + V",
+ "after": "After + V-ing, S + V",
+ "thanks": "Thanks to + noun, S + V",
+ "try": "try (not) + to V",
+ "where": "a place + where + S + V",
+ "teach": "teach + sb + to V"
+};
+var GRAMMAR = {
+ "Friendship & first impressions": [
+  "by:We can make a good impression by smiling and keeping eye contact.|if1:If you listen carefully, people will feel respected.",
+  "avoid:It's better to avoid asking about someone's salary or age.|make:Personal questions can make people feel awkward.",
+  "used:People used to make friends with their neighbours, but now many of them meet online.|by:Students often make friends by joining a club.",
+  "when:When people travel, they are usually more open to strangers.|sup:Parties are one of the best places to meet new people.",
+  "although:Although shared hobbies help, they are not essential.|it:It is easier to start a conversation when you have something in common.",
+  "who:A true friend is someone who stays with you through hard times.|what:What matters most is honesty.",
+  "pp:I have lost touch with most of them since I left primary school.|although:Although we live far apart, we still message each other.",
+  "while:While social media is convenient, it can't replace a real conversation.|notas:Texting is not as personal as talking face to face.",
+  "help:Friendship helps children to develop social skills.|without:Without friends, children may feel lonely at school."
+ ],
+ "Generations & family": [
+  "while:While young people can teach technology, older people can share life experience.|help:Grandparents can help young people to make wiser choices.",
+  "pp:Their quality of life has improved a lot thanks to better healthcare.|used:Old people used to work until they were very old, but now many receive a pension.",
+  "because:The gap exists because of different values and lifestyles.|themore:The more they talk, the better they understand each other.",
+  "tend:Old people tend to get up early and exercise in the park.|who:Those who live with their children often look after their grandchildren.",
+  "if1:If everyone shares the housework, there will be fewer arguments.|it:It is important for family members to respect each other's privacy."
+ ],
+ "Happiness, pride & praise": [
+  "although:Although safety matters, children also need some privacy.|if1:If teachers watch them all the time, students will feel uncomfortable.",
+  "find:Teachers may find it hard to notice every unhappy child in a large class.|who:Students who suddenly become quiet may need help.",
+  "make:Cheerful music can make people feel more positive.|ger:Watching a good film together brings people closer.",
+  "when:People are happiest when they spend time with their loved ones.|ger:Achieving a personal goal also brings a lot of joy.",
+  "such:People feel proud of achievements such as passing an important exam.|themore:The harder the challenge is, the prouder they feel.",
+  "while:While young people are proud of their grades, older people are often proud of their family.|tend:Older people tend to value stability more than fame.",
+  "it:It is important for parents to praise their children's effort.|if1:If children are praised too much, they may become spoiled.",
+  "because:Some people reject compliments because of their low confidence.|find:Shy people find it embarrassing to be praised in public.",
+  "rather:I would rather be proud of myself than wait for praise from others.|although:Although recognition is encouraging, it doesn't always last.",
+  "soth:Some people are so proud that they ignore useful feedback.|if1:If you think you are perfect, you will stop improving."
+ ],
+ "Decisions, changes & opinions": [
+  "when:When children become teenagers, they start choosing their own clothes and friends.|let:Parents should let their children make small choices first.",
+  "wh:An important decision has long-term effects, which means we need more time to think.|while:While choosing lunch is easy, choosing a career is not.",
+  "ger:Making small decisions every day builds confidence.|help:It helps people to become more independent.",
+  "if1:If they can't agree, they can take a vote.|instead:Instead of arguing, they should look for a compromise.",
+  "dep:It depends on how important the decision is.|if1:If you decide too slowly, you may miss an opportunity.",
+  "more:Young people are more flexible than older people.|because:Older people may resist change because of their long-term habits.",
+  "by:They can start by changing one small habit at a time.|if1:If they stick to a plan, they will see results.",
+  "themore:The more changes people make, the more unsettled they feel.|ger:Changing jobs constantly can waste time and money.",
+  "when:People often change their minds when they get new information.|pass:Our opinions are easily influenced by friends and the media.",
+  "find:Many people find it difficult to say sorry.|afraid:They are afraid of losing face in front of others.",
+  "should:People should be willing to listen to other viewpoints.|unless:We can't learn anything new unless we keep an open mind.",
+  "because:Flexibility is important because of all the unexpected things in life.|who:People who are flexible can cope with problems better.",
+  "by:People can prepare by having a backup plan.|instead:Instead of panicking, they should stay calm and ask for support.",
+  "although:Although parents have more experience, their advice may be outdated.|want:Young people want to make their own way in life."
+ ],
+ "Fame, celebrities & interviews": [
+  "while:While popularity brings confidence, it can also bring pressure.|who:Students who are popular may get distracted from studying.",
+  "because:Some students are popular because of their sense of humour.|notonly:They are not only friendly but also good at sports.",
+  "such:Public figures such as actors and politicians are often interviewed.|who:People who apply for a job also have to be interviewed.",
+  "afraid:They are afraid of being misunderstood.|make:Cameras can make shy people feel nervous.",
+  "soth:Some interviews are so short that they can't show a person's real ability.|although:Although interviews are not perfect, they are still useful.",
+  "should:They should do some research on the company.|so:They should practise at home so that they feel more confident.",
+  "so:Companies use celebrities so that more people notice their products.|who:Fans who admire a star are likely to trust the product.",
+  "make:Celebrity advertisements can make people buy things they don't need.|tend:Young people tend to copy their idols.",
+  "wh:A good advertisement has a catchy slogan, which makes it easy to remember.|notonly:It should be not only creative but also clear.",
+  "should:There should be stricter rules on advertisements for children.|pass:Customers can be misled by false claims."
+ ],
+ "Success, business & careers": [
+  "more:Business is more competitive than it was in the past.|although:Although competition is fierce, it is easier to start a business online.",
+  "by:Companies can help by cutting down on plastic packaging.|if1:If they use renewable energy, they will reduce pollution.",
+  "although:Although money is useful, it can't buy happiness.|what:What matters more is health and good relationships.",
+  "if2:If I had enough money, I would open a small café with my family.|rather:I would rather have a stable job than run a business.",
+  "while:While family members trust each other, they may also have conflicts at work.|find:They may find it hard to separate work from family life.",
+  "want:Many people choose this field because they want to save lives.|notonly:The job is not only stable but also meaningful.",
+  "although:Although they are highly respected, many of them are underpaid.|pp:People have valued doctors and nurses more since the pandemic.",
+  "asas:Nurses are as important as doctors.|while:While doctors diagnose diseases, nurses take care of patients every day.",
+  "able:In the future, doctors will be able to diagnose diseases faster with AI.|although:Although robots are accurate, patients still need the human touch.",
+  "need:They need to stay calm under pressure.|notonly:They should be not only knowledgeable but also compassionate."
+ ],
+ "Education, skills & languages": [
+  "should:Children should learn to get dressed by themselves.|so:They need basic social skills so that they can make friends at school.",
+  "while:While group learning helps us exchange ideas, studying alone helps us focus.|when:When I study by myself, I can learn at my own pace.",
+  "while:While children learn through play, adults usually learn with a clear purpose.|more:Adults are more disciplined than children.",
+  "more:Children pick up new skills more quickly than adults.|afraid:Adults are often afraid of making mistakes.",
+  "by:Children can learn by copying each other.|when:When a child explains something to a friend, they use simple words.",
+  "although:Although some children are born with a talent, they still need to work hard.|if1:If children grow up in a supportive environment, they will reach their full potential.",
+  "because:Society needs different talents because of the wide range of jobs today.|without:Without creative people, there would be less innovation.",
+  "themore:The earlier children start, the better their pronunciation will be.|it:It is natural for young children to absorb a new language.",
+  "dep:It depends on what people use the language for.|asas:For office workers, writing is as important as speaking.",
+  "although:Although English is a global language, other languages are still useful.|if1:If you speak a third language, you will have more job opportunities.",
+  "might:Some minority languages might die out in the next few decades.|unless:They will disappear unless young people keep using them.",
+  "find:Many learners find it difficult to remember new words.|because:They can't speak fluently because of a lack of practice."
+ ],
+ "Memory & history": [
+  "need:People need to remember passwords, deadlines and birthdays.|by:I keep track of everything by making a to-do list.",
+  "by:We can avoid the same mistakes by learning from the past.|help:History helps us to understand our national identity.",
+  "who:People who get enough sleep usually have a better memory.|because:Some people remember things well because of their genes.",
+  "more:Photos are easier to remember than words.|when:When I look at old photos, the memories come back.",
+  "by:Phones can help by sending us reminders.|themore:The more we rely on technology, the less we use our own memory.",
+  "if1:If history is taught through stories, children will enjoy it.|it:It is good for children to understand their roots.",
+  "by:They learn history by listening to their grandparents' stories.|when:When families visit a museum, children can see history for themselves.",
+  "used:People used to live without electricity, so we should appreciate what we have.|if1:If we know how they lived, we will understand our traditions better.",
+  "it:It is easier to learn events in chronological order.|although:Although ancient history is interesting, modern history feels more relevant."
+ ],
+ "Media, news & social media": [
+  "such:They like talking about topics such as music, games and their idols.|tend:Young people tend to follow the latest trends.",
+  "might:The listener might miss some key information.|make:It can make the speaker feel ignored.",
+  "if1:If someone nods and asks questions, they are probably listening.|who:A person who keeps looking at their phone isn't paying attention.",
+  "such:Short content such as funny videos often goes viral.|because:These videos are popular because of their humour.",
+  "while:While social media keeps people connected, it can also be addictive.|let:It lets us share our lives with friends far away.",
+  "although:Although it is easy to make friends online, some profiles are fake.|should:We should be careful when sharing personal information.",
+  "used:People used to read local newspapers, but now they check the news on their phones.|by:Older people often get news by talking to their neighbours.",
+  "dep:It depends on how the news affects our lives.|asas:I think local news is as important as international news.",
+  "when:When a story is shocking, people want to share it.|themore:The more emotional a story is, the faster it spreads.",
+  "pp:Social media has changed the way we receive news.|more:News spreads faster than ever, but it is less reliable than before."
+ ],
+ "Gifts, parties & special food": [
+  "when:People usually give gifts when they celebrate a special occasion.|inorder:We give teachers flowers in order to show our appreciation.",
+  "it:It is hard to choose clothes for someone else.|unless:You may buy the wrong size unless you ask them first.",
+  "although:Although an expensive gift looks impressive, the thought matters more.|make:It may make the receiver feel obliged to return the favour.",
+  "inorder:People have parties in order to celebrate a milestone together.|after:After working hard for months, people want to relax.",
+  "rather:I would rather join a small gathering than a huge party.|dep:It depends on their personality.",
+  "without:A party would be boring without good music.|what:What makes a party enjoyable is good company.",
+  "inorder:Some people spend a lot in order to show off.|instead:Instead of spending so much, they could have a simple celebration.",
+  "while:While Vietnamese people make sticky rice cakes at Tet, Western families often have turkey at Christmas.|pass:Many special dishes are served only at festivals.",
+  "if1:If special food is available all year round, it will lose its meaning.|while:While it is convenient to buy it anytime, waiting makes it more special.",
+  "sup:Pho is one of the most popular dishes in Vietnam.|notonly:It is not only tasty but also affordable."
+ ],
+ "Money, shopping & service": [
+  "if1:If children learn to manage money early, they will avoid debt later.|by:Schools can teach this by using simple games.",
+  "should:Parents should teach their children to save for a rainy day.|although:Although saving is important, children can also spend a little on fun.",
+  "more:Spending money is much easier than saving it.|because:It is hard to save because of the high cost of living.",
+  "inorder:Many people save in order to buy a house.|so:They keep an emergency fund so that they can deal with sudden problems.",
+  "while:While large shops are more professional, small stores feel more personal.|more:Staff in small shops are often friendlier than those in big ones.",
+  "might:They might leave a negative review online.|if1:If the service is terrible, customers will never come back.",
+  "notonly:A good restaurant offers not only tasty food but also friendly service.|what:What customers care about most is the quality of the food.",
+  "tend:Vietnamese people tend to meet their friends at a coffee shop.|used:People used to play outside, but now many of them spend their free time online."
+ ],
+ "Technology, pressure & daily life": [
+  "such:People often have problems such as a slow connection or a dead battery.|when:When we forget a password, we can't access our accounts.",
+  "pp:Technology has made shopping and banking much simpler.|thanks:Thanks to smartphones, we can find information in seconds.",
+  "soth:Some people are so addicted to their phones that they can't focus.|without:Many people can't find their way without a map app.",
+  "instead:Instead of panicking, they should restart the device.|if1:If you back up your files, you won't lose important data.",
+  "by:I balance them by planning my week carefully.|try:I try not to check my emails after work.",
+  "make:Tight deadlines make people feel stressed.|when:When people compare themselves with others, they feel even more pressured.",
+  "because:They stay up late because of the peace and quiet at night.|although:Although they enjoy it, a lack of sleep is bad for their health.",
+  "it:It is polite to arrive early for an interview.|dep:It depends on the situation, as arriving too early at a party can be awkward.",
+  "more:Cars are more likely to get stuck than buses.|if1:If there are more bus lanes, buses will move faster."
+ ],
+ "Travel, photos & tourism": [
+  "so:They take photos so that they can look back on happy moments.|notonly:Photography is not only a hobby but also a way to be creative.",
+  "should:We should ask for permission before taking photos of strangers.|pass:Photography is not allowed in some museums and temples.",
+  "so:They take photos so that they can remember the trip.|when:When they look at the photos, they can relive the experience.",
+  "although:Although some are honest, others are sponsored.|should:We should read several reviews before we book anything.",
+  "dep:It depends on the weather and who they travel with.|if1:If the weather is bad, the whole trip may be ruined.",
+  "ger:Sitting still for hours is exhausting.|make:Long car rides make some people feel sick.",
+  "by:They can kill time by listening to podcasts.|if1:If you travel with good friends, the journey will feel shorter.",
+  "themore:The worse the traffic gets, the more people will choose the bus or metro.|if1:If it becomes more convenient, more people will use it.",
+  "inorder:People travel in order to escape their daily routine.|ger:Exploring new places helps them recharge their batteries.",
+  "such:Places such as Ha Long Bay attract millions of visitors.|where:A lake is a place where tourists can relax and enjoy the scenery."
+ ],
+ "Places, housing & environment": [
+  "should:There should be more parks in big cities.|where:People need places where they can breathe fresh air.",
+  "make:Being close to nature makes people feel calmer.|after:After walking in a park, I always feel less stressed.",
+  "although:Although economic growth creates jobs, it shouldn't harm nature.|without:Without a healthy environment, the economy can't grow in the long run.",
+  "where:They want a place where they can clear their mind.|inorder:People go there in order to get away from the noise.",
+  "because:It is difficult because of heavy traffic and construction.|soth:Cities are so crowded that it is hard to find a quiet corner.",
+  "make:Soft music can make a public place more pleasant.|if1:If the music is too loud, it will disturb other people.",
+  "while:While renting is more flexible, buying a home gives you stability.|dep:It depends on how much money you have.",
+  "while:While the city has better facilities, the countryside is more peaceful.|more:Life in the countryside is slower than life in the city.",
+  "because:They seem friendlier because of the close-knit community.|although:Although city people are busy, many of them are also kind.",
+  "so:They grow vegetables so that they know their food is safe.|ger:Growing your own food can also be a relaxing hobby.",
+  "who:People who do the same thing every day get bored quickly.|used:People used to be more patient, but now they expect instant entertainment."
+ ],
+ "Rules, laws & being organised": [
+  "without:Without rules, schools would be chaotic.|although:Although rules are necessary, they shouldn't be too strict.",
+  "by:Parents can help by setting a good example.|if1:If children understand the reasons, they will follow the rules.",
+  "need:Employees need to arrive on time and respect their colleagues.|pass:Confidential information must be kept private.",
+  "inorder:People are punished in order to prevent bad behaviour.|help:It helps people to understand the consequences of their actions.",
+  "because:Some people break rules because of their selfishness.|when:When a rule seems unreasonable, people are less willing to follow it.",
+  "help:Being organised helps us to save time.|themore:The more organised you are, the less stressed you feel.",
+  "who:People who plan ahead usually meet their deadlines.|although:Although being organised helps, creativity also matters.",
+  "if2:If a manager were disorganised, the whole team would suffer.|so:Managers must plan carefully so that everything runs smoothly.",
+  "dep:It depends on how important the event is.|while:While a wedding needs careful planning, a picnic can be spontaneous.",
+  "when:When people organise a big event, they usually need some help.|by:They can save time by sharing the workload."
+ ],
+ "Films, books & handmade things": [
+  "sup:Comedy is one of the most popular types of film in Vietnam.|because:Many people love comedies because of their happy endings.",
+  "while:While watching at home is cheaper, the cinema offers a better atmosphere.|if1:If you watch at home, you can pause the film anytime.",
+  "while:While films show us everything, books let us imagine the scenes.|more:I think books are better than films for our imagination.",
+  "by:We can learn about a country by watching its films.|although:Although films are useful, some of them contain stereotypes.",
+  "because:Children love these stories because of the adorable characters.|wh:The animals can talk, which makes the stories more fun.",
+  "teach:Animal stories teach children to be kind.|by:People can learn moral lessons by reading these stories.",
+  "pass:Handmade products are made with care.|although:Although they are more expensive, each one is unique.",
+  "notonly:It not only creates jobs but also protects our culture.|if1:If craft villages disappear, we will lose part of our heritage.",
+  "wh:Tourists buy handmade souvenirs, which supports local people.|make:Traditional crafts make a place more attractive to visitors."
+ ],
+ "Sports, teamwork & leadership": [
+  "such:Big events such as the SEA Games are shown on TV.|pass:Most football matches are broadcast live.",
+  "when:When the national team wins, people take to the streets.|sup:Football is one of the most popular sports in my country.",
+  "make:Loud cheers make athletes feel more motivated.|although:Although support is helpful, it can also put pressure on them.",
+  "who:A good leader is someone who listens to the team.|notonly:They are not only decisive but also fair.",
+  "without:Without a good leader, the team will lack direction.|if1:If nobody takes charge, the team may miss its deadlines.",
+  "rather:Some people would rather work alone than deal with conflicts.|when:When the workload is unequal, people feel it is unfair.",
+  "although:Although they lack experience, they are willing to learn.|because:Young people are suitable because of their energy and fresh ideas."
+ ]
+};
+TOPICS.forEach(function(t){ BANK[t].forEach(function(q,i){ QUESTIONS.push({id:t+":"+i,t:t,q:q,h:(HINTS[t]||[])[i]||null,v:(VOCAB[t]||[])[i]||"",g:(GRAMMAR[t]||[])[i]||""}); }); });
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+var store = {
+  get:function(k,def){ try{ var v=localStorage.getItem(k); return v===null?def:JSON.parse(v); }catch(_){ return def; } },
+  set:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} }
+};
+function fmt(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function words(s){ return s.trim().split(/\s+/).filter(Boolean).length; }
+
+/* ---------- state ---------- */
+var log = store.get("p3q3.log",[]); if(!Array.isArray(log)) log = [];
+var total = store.get("p3q3.time",45); if(TIMES.indexOf(total)<0) total = 45;
+var studentName = store.get("p3q3.name",""); if(typeof studentName!=="string") studentName = "";
+var selected = new Set();
+var seen = new Set();
+var current = null;
+var running = false, left = total, endAt = 0, timerId = null;
+var audioStore = {}; // entry id -> {url, name}  (session only, lost on reload)
+var pendingId = null;
+var mediaRecorder = null, mediaStream = null, audioChunks = [], lastAudioBlob = null, lastAudioMime = "";
+
+var el = {
+  draw:$("draw"), left:$("left"), note:$("note"), chips:$("chips"), seg:$("seg"),
+  dlg:$("dlg"), qtopic:$("qtopic"), qtext:$("qtext"), hear:$("hear"), close:$("close"),
+  clock:$("clock"), fill:$("fill"), speak:$("speak"), status:$("status"),
+  ans:$("ans"), starters:$("starters"), wc:$("wc"), skip:$("skip"), save:$("save"),
+  name:$("name"), empty:$("empty"), tools:$("tools"), entries:$("entries"),
+  copyAll:$("copyAll"), clearAll:$("clearAll"),
+  micStatus:$("micStatus"), dlAudio:$("dlAudio"), playback:$("playback"), play:$("play")
+};
+
+/* ---------- deck ---------- */
+function filtered(){ return QUESTIONS.filter(function(q){ return selected.size===0 || selected.has(q.t); }); }
+function renderCount(){
+  var f = filtered();
+  var n = f.filter(function(q){ return !seen.has(q.id); }).length;
+  el.left.textContent = n+" of "+f.length+" questions left in the deck";
+}
+function note(msg){ el.note.textContent = msg; }
+
+function renderChips(){
+  el.chips.textContent = "";
+  var all = document.createElement("button");
+  all.type="button"; all.className="chip"; all.textContent="All topics";
+  all.setAttribute("aria-pressed", String(selected.size===0));
+  all.addEventListener("click", function(){ selected.clear(); renderChips(); renderCount(); });
+  el.chips.appendChild(all);
+  TOPICS.forEach(function(t){
+    var b = document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=t;
+    b.setAttribute("aria-pressed", String(selected.has(t)));
+    b.addEventListener("click", function(){
+      if(selected.has(t)) selected.delete(t); else selected.add(t);
+      renderChips(); renderCount();
+    });
+    el.chips.appendChild(b);
+  });
+}
+function renderSeg(){
+  el.seg.textContent = "";
+  TIMES.forEach(function(s){
+    var b = document.createElement("button");
+    b.type="button"; b.textContent=s+"s";
+    b.setAttribute("aria-pressed", String(s===total));
+    b.addEventListener("click", function(){ total=s; store.set("p3q3.time",s); renderSeg(); });
+    el.seg.appendChild(b);
+  });
+}
+
+function draw(){
+  var f = filtered();
+  var pool = f.filter(function(q){ return !seen.has(q.id); });
+  var reshuffled = false;
+  if(!pool.length){ f.forEach(function(q){ seen.delete(q.id); }); pool = f.slice(); reshuffled = true; }
+  if(pool.length>1 && current) pool = pool.filter(function(q){ return q.id!==current.id; });
+  var q = pool[Math.floor(Math.random()*pool.length)];
+  seen.add(q.id);
+  current = q;
+  openCard(q);
+  note(reshuffled ? "Every question in this set has been used, so the deck is shuffled again." : "");
+  renderCount();
+}
+
+/* ---------- card ---------- */
+function setStatus(msg, warn){ el.status.textContent = msg; el.status.classList.toggle("warn", !!warn); }
+function updateWC(){ var n = words(el.ans.value); el.wc.textContent = n+(n===1?" word":" words"); }
+function renderClock(){
+  el.clock.textContent = fmt(left);
+  el.fill.style.transform = "scaleX("+(total? left/total : 0)+")";
+  var low = running && left<=10;
+  el.clock.classList.toggle("low", low);
+  el.fill.classList.toggle("low", low);
+}
+
+function openCard(q){
+  el.qtopic.textContent = q.t;
+  el.qtext.textContent = q.q;
+  var hb = document.getElementById("hintBox"), hl = document.getElementById("hint");
+  hl.textContent = "";
+  if(q.h){
+    var tk = TECH[q.h[0]] || ["Gợi ý",""];
+    var tp = document.getElementById("tech"); tp.textContent = "";
+    var bd = document.createElement("b"); bd.textContent = tk[0]; tp.appendChild(bd);
+    tp.appendChild(document.createTextNode("Đi theo các bước dưới đây, mỗi bước nói 1 câu."));
+    q.h[1].split("→").map(function(x){ return x.trim(); }).filter(Boolean).forEach(function(st){
+      var li = document.createElement("li"); li.textContent = st; hl.appendChild(li);
+    });
+    var fr = document.getElementById("frame"); fr.textContent = "Mẫu câu nối ý: ";
+    var it = document.createElement("i"); it.lang = "en"; it.textContent = tk[1]; fr.appendChild(it);
+  }
+  hb.hidden = !q.h; hb.open = false;
+  var vb = document.getElementById("vocabBox"), vl = document.getElementById("vocab");
+  vl.textContent = "";
+  q.v.split("|").filter(Boolean).forEach(function(p){
+    var li = document.createElement("li"), en = document.createElement("b");
+    en.textContent = p; en.lang = "en";
+    li.appendChild(en); vl.appendChild(li);
+  });
+  vb.hidden = !q.v; vb.open = false;
+  var gb = document.getElementById("grammarBox"), gl = document.getElementById("grammar");
+  gl.textContent = "";
+  q.g.split("|").filter(Boolean).forEach(function(p){
+    var c = p.indexOf(":"), li = document.createElement("li");
+    var pat = document.createElement("b"), ex = document.createElement("span");
+    pat.textContent = PATTERNS[p.slice(0,c)]; ex.textContent = p.slice(c+1);
+    li.lang = "en"; li.appendChild(pat); li.appendChild(ex); gl.appendChild(li);
+  });
+  gb.hidden = !q.g; gb.open = false;
+  el.ans.value = "";
+  updateWC();
+  running = false; left = total;
+  el.speak.textContent = "Start speaking";
+  el.speak.classList.remove("rec");
+  renderClock();
+  setStatus("Press Start speaking and answer out loud for "+total+" seconds. Bấm nút rồi nói to câu trả lời.");
+  el.micStatus.textContent = "Your voice is recorded too. Listen back or download it after you finish. Giọng nói của em cũng được ghi âm lại.";
+  el.micStatus.classList.remove("warn");
+  el.playback.hidden = true;
+  try{ el.play.pause(); }catch(_){}
+  el.play.removeAttribute("src");
+  el.dlAudio.removeAttribute("href");
+  lastAudioBlob = null;
+  try{ el.dlg.showModal(); }catch(_){ el.dlg.setAttribute("open",""); }
+  el.speak.focus();
+}
+function cleanup(){
+  stopTimer(false, true);
+  stopAudioRec(true);
+  try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(_){}
+}
+function closeCard(){
+  cleanup();
+  try{ if(el.dlg.open) el.dlg.close(); }catch(_){ el.dlg.removeAttribute("open"); }
+}
+
+/* ---------- timer + speech ---------- */
+function startTimer(){
+  running = true; left = total; endAt = Date.now()+total*1000;
+  el.speak.textContent = "Stop";
+  el.speak.classList.add("rec");
+  renderClock();
+  timerId = setInterval(function(){
+    left = Math.max(0, Math.ceil((endAt-Date.now())/1000));
+    renderClock();
+    if(left<=0) stopTimer(true);
+  }, 200);
+  startRec();
+  startAudioRec();
+}
+function stopTimer(timeUp, silent){
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  var was = running;
+  running = false;
+  stopRec();
+  stopAudioRec(false);
+  el.speak.classList.remove("rec");
+  el.speak.textContent = was ? "Speak again" : "Start speaking";
+  renderClock();
+  if(was && !silent){
+    setStatus(timeUp
+      ? "Time is up. Read your answer, fix any mistakes, then save. Hết giờ, đọc lại và sửa trước khi lưu."
+      : "Stopped. Edit your answer below, then save it.");
+  }
+}
+
+/* ---------- audio recording (saved as a file, separate from the text) ---------- */
+function pickMime(){
+  var cands = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"];
+  for(var i=0;i<cands.length;i++){
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(cands[i])) return cands[i];
+  }
+  return "";
+}
+function startAudioRec(){
+  if(!navigator.mediaDevices || !window.MediaRecorder){
+    el.micStatus.textContent = "This browser can't save a sound file, but voice typing above may still work.";
+    el.micStatus.classList.add("warn");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    mediaStream = stream;
+    audioChunks = [];
+    lastAudioMime = pickMime();
+    try{
+      mediaRecorder = lastAudioMime ? new MediaRecorder(stream,{mimeType:lastAudioMime}) : new MediaRecorder(stream);
+    }catch(_){ mediaRecorder = new MediaRecorder(stream); lastAudioMime = ""; }
+    mediaRecorder.ondataavailable = function(e){ if(e.data && e.data.size) audioChunks.push(e.data); };
+    mediaRecorder.onstop = function(){
+      if(audioChunks.length){
+        var blob = new Blob(audioChunks, {type: lastAudioMime || "audio/webm"});
+        if(pendingId){
+          var ext0 = (lastAudioMime||"").indexOf("mp4")>-1 ? "m4a" : "webm";
+          audioStore[pendingId] = {url: URL.createObjectURL(blob), name: "part3_answer_"+Date.now()+"."+ext0};
+          pendingId = null; renderLog();
+        } else {
+          lastAudioBlob = blob;
+          offerDownload(blob);
+        }
+      }
+      try{ mediaStream.getTracks().forEach(function(t){ t.stop(); }); }catch(_){}
+      mediaStream = null;
+    };
+    mediaRecorder.start();
+    el.micStatus.textContent = "Recording your voice as a sound file too.";
+    el.micStatus.classList.remove("warn");
+  }).catch(function(){
+    el.micStatus.textContent = "Microphone for the sound file was blocked. Voice typing above may still work. Micro ghi âm bị chặn, nhưng chuyển giọng nói thành chữ vẫn có thể hoạt động.";
+    el.micStatus.classList.add("warn");
+  });
+}
+function stopAudioRec(discard){
+  if(mediaRecorder && mediaRecorder.state!=="inactive"){
+    if(discard) mediaRecorder.onstop = function(){ audioChunks = []; try{ mediaStream.getTracks().forEach(function(t){ t.stop(); }); }catch(_){} mediaStream=null; };
+    try{ mediaRecorder.stop(); }catch(_){}
+  }
+  mediaRecorder = null;
+}
+function offerDownload(blob){
+  var url = URL.createObjectURL(blob);
+  var ext = (lastAudioMime||"").indexOf("mp4")>-1 ? "m4a" : "webm";
+  el.dlAudio.href = url;
+  el.dlAudio.download = "part3_"+(current?current.t.replace(/[^a-z0-9]+/gi,"_"):"answer")+"_"+Date.now()+"."+ext;
+  el.play.src = url;
+  el.playback.hidden = false;
+  el.micStatus.textContent = "Recording ready. Press play to listen back. Bấm nút play để nghe lại.";
+}
+
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var rec = null, want = false, base = "";
+function makeRec(){
+  rec = new SR();
+  rec.lang = "en-US";
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.onresult = function(e){
+    var t = "";
+    for(var i=0;i<e.results.length;i++) t += e.results[i][0].transcript;
+    el.ans.value = (base ? base+" " : "") + t.trim();
+    updateWC();
+  };
+  rec.onerror = function(e){
+    if(e.error==="not-allowed" || e.error==="service-not-allowed"){
+      want = false;
+      setStatus("The microphone is blocked. Speak out loud anyway, then type your answer. Micro đang bị chặn, hãy nói to rồi gõ lại câu trả lời.", true);
+    } else if(e.error==="audio-capture"){
+      want = false;
+      setStatus("No microphone found. Speak out loud, then type your answer.", true);
+    }
+  };
+  rec.onend = function(){
+    if(want && running){ base = el.ans.value.trim(); try{ makeRec(); }catch(_){} }
+  };
+  rec.start();
+}
+function startRec(){
+  if(!SR){
+    setStatus("Voice typing does not work in this browser (use Chrome or Edge). Speak out loud, then type your answer. Hãy nói to rồi gõ lại.");
+    return;
+  }
+  base = el.ans.value.trim();
+  want = true;
+  setStatus("Listening. Speak now.");
+  try{ makeRec(); }catch(_){ want = false; }
+}
+function stopRec(){
+  want = false;
+  try{ if(rec) rec.stop(); }catch(_){}
+}
+
+/* ---------- save + log ---------- */
+function save(){
+  var a = el.ans.value.trim();
+  if(!a){ setStatus("Speak or type something first. Hãy nói hoặc viết câu trả lời trước.", true); el.ans.focus(); return; }
+  var id = Date.now(), hasAudio = !!lastAudioBlob;
+  if(mediaRecorder && mediaRecorder.state!=="inactive"){ pendingId = id; hasAudio = true; stopTimer(false, true); }
+  log.push({id:id, t:current.t, q:current.q, a:a, hasAudio: hasAudio});
+  store.set("p3q3.log", log);
+  if(lastAudioBlob && !pendingId){
+    audioStore[id] = {url: el.dlAudio.href, name: el.dlAudio.download};
+  }
+  closeCard();
+  renderLog();
+  note("Saved. "+log.length+(log.length===1?" answer":" answers")+" so far. Draw another when you are ready.");
+}
+function renderLog(){
+  el.entries.textContent = "";
+  var has = log.length>0;
+  el.empty.hidden = has;
+  el.tools.hidden = !has;
+  log.forEach(function(e){
+    var li = document.createElement("li"); li.className = "entry";
+    var t = document.createElement("p"); t.className="topic"; t.textContent = e.t;
+    var q = document.createElement("p"); q.className="eq"; q.textContent = e.q;
+    var a = document.createElement("p"); a.className="ea"; a.textContent = e.a;
+    var foot = document.createElement("div"); foot.className="foot";
+    var n = words(e.a);
+    var w = document.createElement("span"); w.textContent = n+(n===1?" word":" words");
+    var rm = document.createElement("button"); rm.type="button"; rm.textContent="Remove";
+    rm.addEventListener("click", function(){
+      log = log.filter(function(x){ return x.id!==e.id; });
+      store.set("p3q3.log", log);
+      renderLog();
+    });
+    foot.appendChild(w); foot.appendChild(rm);
+    var player = null;
+    if(audioStore[e.id]){
+      player = document.createElement("audio"); player.controls = true; player.preload = "metadata"; player.src = audioStore[e.id].url;
+      var dl = document.createElement("a");
+      dl.href = audioStore[e.id].url; dl.download = audioStore[e.id].name;
+      dl.textContent = "Download recording";
+      foot.appendChild(dl);
+    } else if(e.hasAudio){
+      var gone = document.createElement("span"); gone.textContent = "Recording was cleared when the page reloaded";
+      foot.appendChild(gone);
+    }
+    li.appendChild(t); li.appendChild(q); li.appendChild(a);
+    if(player) li.appendChild(player);
+    li.appendChild(foot);
+    el.entries.appendChild(li);
+  });
+}
+function copyText(text){
+  return new Promise(function(resolve){
+    function fallback(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly","");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        resolve(ok);
+      }catch(_){ resolve(false); }
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, fallback);
+      } else fallback();
+    }catch(_){ fallback(); }
+  });
+}
+function flash(btn, msg){
+  var old = btn.dataset.label || btn.textContent;
+  btn.dataset.label = old;
+  btn.textContent = msg;
+  setTimeout(function(){ btn.textContent = old; }, 1600);
+}
+
+/* ---------- wiring ---------- */
+el.draw.addEventListener("click", draw);
+el.close.addEventListener("click", closeCard);
+el.dlg.addEventListener("close", cleanup);
+el.dlg.addEventListener("click", function(e){ if(e.target===el.dlg) closeCard(); });
+el.skip.addEventListener("click", function(){ closeCard(); draw(); });
+el.save.addEventListener("click", save);
+el.speak.addEventListener("click", function(){ if(running) stopTimer(false); else startTimer(); });
+el.ans.addEventListener("input", updateWC);
+el.ans.addEventListener("keydown", function(e){ if((e.ctrlKey||e.metaKey) && e.key==="Enter"){ e.preventDefault(); save(); } });
+
+STARTERS.forEach(function(s){
+  var b = document.createElement("button");
+  b.type="button"; b.textContent=s;
+  b.addEventListener("click", function(){
+    var v = el.ans.value;
+    el.ans.value = v + (v && !/\s$/.test(v) ? " " : "") + s + " ";
+    el.ans.focus();
+    el.ans.setSelectionRange(el.ans.value.length, el.ans.value.length);
+    updateWC();
+  });
+  el.starters.appendChild(b);
+});
+
+if(!("speechSynthesis" in window)) el.hear.hidden = true;
+el.hear.addEventListener("click", function(){
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(current.q);
+    u.lang = "en-GB"; u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }catch(_){}
+});
+
+el.name.value = studentName;
+el.name.addEventListener("input", function(){ studentName = el.name.value; store.set("p3q3.name", studentName); });
+
+el.copyAll.addEventListener("click", function(){
+  var lines = ["IELTS Speaking Part 3 answers"];
+  if(studentName.trim()) lines.push("Student: "+studentName.trim());
+  lines.push("Date: "+new Date().toLocaleDateString(), "");
+  log.forEach(function(e,i){
+    lines.push((i+1)+". ["+e.t+"] "+e.q, "Answer: "+e.a, "");
+  });
+  copyText(lines.join("\n")).then(function(ok){
+    flash(el.copyAll, ok ? "Copied" : "Copy failed, select the text instead");
+  });
+});
+var armed = false, armTimer = null;
+el.clearAll.addEventListener("click", function(){
+  if(!armed){
+    armed = true;
+    el.clearAll.textContent = "Click again to clear all";
+    armTimer = setTimeout(function(){ armed=false; el.clearAll.textContent="Clear all"; }, 3000);
+    return;
+  }
+  clearTimeout(armTimer); armed = false;
+  el.clearAll.textContent = "Clear all";
+  log = []; store.set("p3q3.log", log); renderLog();
+});
+
+renderChips(); renderSeg(); renderCount(); renderLog();
+})();
+</script>
+</body>
+</html>
